@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школьная анкета</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #162447, #1f8a70);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.container {
+    background: white;
+    color: #222;
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 10px 30px #0005;
+}
+
+h1 {
+    color: #167d68;
+}
+
+input, select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    background: white;
+}
+
+button {
+    background: #167d68;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+}
+
+button:hover {
+    background: #105c4d;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #167d68;
+    font-weight: bold;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎓 Школьная анкета</h1>
+<p>Заполни данные ученика!</p>
+
+<input id="name" type="text"
+placeholder="Имя ученика">
+
+<select id="grade">
+<option value="">Выбери класс</option>
+<option>1 класс</option>
+<option>2 класс</option>
+<option>3 класс</option>
+<option>4 класс</option>
+<option>5 класс</option>
+<option>6 класс</option>
+<option>7 класс</option>
+<option>8 класс</option>
+<option>9 класс</option>
+<option>10 класс</option>
+<option>11 класс</option>
+</select>
+
+<input id="subject" type="text"
+placeholder="Любимый предмет">
+
+<button onclick="showResult()">
+Отправить ответы
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function showResult() {
+
+    let name = document.getElementById("name").value.trim();
+    let grade = document.getElementById("grade").value;
+    let subject = document.getElementById("subject").value.trim();
+
+    if (name === "" || grade === "" || subject === "") {
+        document.getElementById("result").innerText =
+        "⚠️ Заполните все поля!";
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+    "✅ АНКЕТА ЗАПОЛНЕНА!<br><br>" +
+    "👤 Имя: " + escapeHTML(name) + "<br>" +
+    "🏫 Класс: " + escapeHTML(grade) + "<br>" +
+    "📚 Предмет: " + escapeHTML(subject) + "<br><br>" +
+    "Спасибо за участие! 🎉";
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+</script>
+
+</body>
+</html>
